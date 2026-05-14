@@ -1,0 +1,8 @@
+dataset_cache/
+checkpoints/
+openvla-7b/
+*.npy
+*.log
+__pycache__/
+*.pyc
+.DS_Store
