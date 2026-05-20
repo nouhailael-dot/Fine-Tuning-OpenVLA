@@ -84,6 +84,19 @@ The expected structure is:
     └── attention_mask.npy
 
 ---
+## Step 5 - Data Processing Pipeline:
+
+The raw data consists of 271 GoPro episodes recorded in a greenhouse setting, each capturing a robot performing a pepper harvesting task. The data goes through an 8-step processing pipeline before being used for training:
+
+    1- Video sorting — matches fisheye and birdseye GoPro camera pairs for each episode
+    2- IMU extraction — extracts accelerometer and gyroscope data via Docker
+    3- Pose extraction — uses ArUco fiducial markers and a PnP solver to compute 6-DOF pose
+    4- EKF smoothing — fuses IMU and visual data to produce smooth trajectories
+    5- Gripper detection — detects binary open/close state using ArUco markers on the shear mechanism
+    6- Camera calibration — computes intrinsics and extrinsics, dropping 32 invalid episodes
+    7- Dataset plan — builds a master index of all 271 valid episodes
+    8- Zarr replay buffer — saves a structured cache of 25GB to disk
+
 
 ## Step 5 — (Optional) Rebuild the Cache
 
